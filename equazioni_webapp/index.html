@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Bilancia delle Equazioni</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-star">★</span><div><h1>La Bilancia delle Equazioni</h1><p>Costruisci l'equazione e trova il numero misterioso!</p></div></div>
+      <div class="stats"><span class="level" id="levelLabel">Equazione personalizzata</span><span class="stars">⭐ <b id="score">0</b></span></div>
+    </header>
+
+    <section class="setup-card">
+      <h2>✏️ Scegli tu i numeri</h2>
+      <p>Decidi quanti quadratini mettere nei due lati dell'equazione.</p>
+      <div class="number-choices">
+        <label>Numero prima del + <select id="aChoice"></select></label>
+        <span class="plus-sign">+</span>
+        <span class="x-choice">x</span>
+        <span class="equals-sign">=</span>
+        <label>Numero dopo = <select id="bChoice"></select></label>
+        <button class="btn btn-create" id="createBtn">Crea equazione</button>
+      </div>
+      <p class="setup-hint">Per questo gioco scegli un numero a destra più grande di quello a sinistra: così x sarà un numero positivo.</p>
+      <div class="setup-error" id="setupError" role="alert"></div>
+    </section>
+
+    <section class="game-card">
+      <div class="equation-panel">
+        <div class="small-label">Risolvi l'equazione</div>
+        <div class="equation"><span id="leftNumber">5</span><span class="operator">+</span><span class="x">x</span><span class="operator">=</span><span id="rightNumber">8</span></div>
+      </div>
+      <div class="instructions" id="instruction">Aggiungi i quadratini nel contenitore di <b>x</b>, finché la bilancia non è in equilibrio!</div>
+
+      <div class="scale-area" aria-label="Bilancia interattiva">
+        <div class="pan pan-left" id="leftPan"><div class="pan-blocks" id="leftBlocks"></div><div class="xbox" id="xBox"><div class="xbox-top">?</div><div class="xbox-label">x</div><div class="xbox-blocks" id="xBlocks"></div></div></div>
+        <div class="pan pan-right" id="rightPan"><div class="pan-blocks" id="rightBlocks"></div></div>
+        <div class="beam" id="beam"><div class="pivot-dot"></div></div>
+        <div class="stand"></div><div class="base"></div>
+      </div>
+
+      <section class="tray-section">
+        <div class="tray-title"><span>🧊</span> Quadrati da usare <small>(tocca o trascina dentro x)</small></div>
+        <div class="tray" id="tileTray" aria-label="Quadratini disponibili"></div>
+      </section>
+
+      <div class="feedback" id="feedback" role="status">Scegli i quadratini e mettili nel contenitore x.</div>
+      <div class="controls">
+        <button class="btn btn-reset" id="resetBtn">↻ Svuota</button>
+        <button class="btn btn-check" id="checkBtn">✓ Controlla</button>
+        <button class="btn btn-next hidden" id="nextBtn">Esercizio casuale ➜</button>
+      </div>
+    </section>
+    <footer>Un quadratino vale <strong>1</strong>. La bilancia è in equilibrio quando i due lati hanno lo stesso peso.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
