@@ -246,7 +246,7 @@ console.log("Regioni non riconosciute:", missing);
       style: styleFeature,
       onEachFeature: (feature, layer) => {
         const name = getRegionName(feature);
-        layer.bindTooltip(name, { sticky: true, direction: "auto" });
+        
         layer.on({
   click: () => onRegionClick(name, layer),
 
