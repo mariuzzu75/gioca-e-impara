@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alla scoperta delle regioni italiane</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+  <main class="game">
+    <header class="top">
+      <div class="eyebrow">GIOCO DI GEOGRAFIA</div>
+      <h1>🇮🇹 Alla scoperta delle regioni</h1>
+      <p class="intro">Osserva la cartina e clicca sulla regione richiesta!</p>
+    </header>
+
+    <section class="quiz-panel" aria-live="polite">
+      <div class="question-area">
+        <div class="question-label">TROVA QUESTA REGIONE</div>
+        <div id="question">Caricamento della cartina…</div>
+        <div id="hint" class="hint">Preparati a esplorare l'Italia!</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="score">0</strong><span>Punti</span></div>
+        <div class="stat"><strong id="progress">0/20</strong><span>Regioni</span></div>
+      </div>
+    </section>
+
+    <div id="message" class="message" role="status">Sto preparando la mappa…</div>
+    <section class="map-wrap">
+      <div id="map" aria-label="Mappa interattiva delle regioni italiane"></div>
+    </section>
+
+    <div class="bottom-actions">
+      <button id="restart" class="secondary">Ricomincia</button>
+      <button id="show-hint" class="secondary">Dammi un indizio</button>
+    </div>
+    <section id="fact-card" class="fact-card hidden" aria-live="polite">
+      <div class="fact-icon">⭐</div>
+      <div><h2 id="fact-title"></h2><p id="fact-text"></p></div>
+    </section>
+    <footer>Confini regionali: dati ISTAT, distribuiti tramite geojson-italy (CC BY 4.0).</footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>

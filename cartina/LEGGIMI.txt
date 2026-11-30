@@ -1,0 +1,26 @@
+GIOCO: ALLA SCOPERTA DELLE REGIONI ITALIANE
+
+CONTENUTO
+- index.html
+- style.css
+- script.js
+
+INSTALLAZIONE
+1. Estrai i tre file nella stessa cartella del tuo sito, ad esempio:
+   /giochi/regioni/
+2. Apri index.html per provarlo oppure carica la cartella sul tuo hosting.
+3. Per aggiungerlo alla pagina principale del tuo sito, crea un collegamento a:
+   giochi/regioni/index.html
+
+IMPORTANTE
+La mappa regionale viene caricata online da:
+https://raw.githubusercontent.com/guglielmo/geojson-italy/main/geojson/limits_IT_regions.geojson
+
+Quindi per visualizzare la cartina è necessaria una connessione internet.
+La pagina usa inoltre Leaflet 1.9.4 da un CDN.
+
+ATTRIBUZIONE
+I confini sono derivati da dati ISTAT, distribuiti tramite il progetto geojson-italy
+con licenza CC BY 4.0. Conservare l'attribuzione presente nel piè di pagina.
+
+Il gioco è responsive e può essere usato da computer, tablet e smartphone.

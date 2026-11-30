@@ -1,0 +1,74 @@
+:root {
+  --ink: #25324a;
+  --muted: #66748b;
+  --purple: #7658d6;
+  --paper: #fff;
+  --bg: #f3f5ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 22px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #e5f4ff, transparent 42%),
+              radial-gradient(circle at bottom right, #f8e9ff, transparent 40%), var(--bg);
+}
+.game { width: min(1120px, 100%); margin: 0 auto; }
+.top { text-align: center; margin: 8px 0 22px; }
+.eyebrow { color: var(--purple); font-weight: 900; letter-spacing: 2px; font-size: 12px; }
+h1 { margin: 8px 0; font-size: clamp(26px, 4vw, 40px); }
+.intro { margin: 0; color: var(--muted); font-size: 17px; }
+.quiz-panel {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 18px 22px; background: var(--paper); border-radius: 20px;
+  box-shadow: 0 8px 25px #34446b12; border: 1px solid #e8eafd;
+}
+.question-label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: var(--muted); }
+#question { font-size: clamp(23px, 4vw, 32px); font-weight: 900; margin-top: 5px; color: var(--purple); }
+.hint { color: var(--muted); margin-top: 4px; font-size: 14px; }
+.stats { display: flex; gap: 12px; }
+.stat {
+  min-width: 82px; padding: 9px 13px; text-align: center; border-radius: 14px;
+  background: #f0edff; display: flex; flex-direction: column; gap: 2px;
+}
+.stat strong { font-size: 24px; color: var(--purple); }
+.stat span { color: var(--muted); font-size: 12px; }
+.message {
+  margin: 13px 0; text-align: center; min-height: 28px; font-weight: 800;
+  color: #64708a;
+}
+.message.good { color: #16834a; }
+.message.bad { color: #c44444; }
+.map-wrap {
+  background: white; padding: 12px; border-radius: 22px;
+  box-shadow: 0 8px 25px #34446b12; border: 1px solid #e8eafd;
+}
+#map { height: min(68vh, 690px); min-height: 420px; width: 100%; background: #fbfcff; border-radius: 14px; }
+.leaflet-container { font-family: inherit; }
+.region-shape { cursor: pointer; transition: fill .15s, opacity .15s; }
+.leaflet-interactive:focus { outline: none; }
+.bottom-actions { display: flex; justify-content: center; gap: 12px; margin: 17px 0; }
+button {
+  border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 800;
+  font-size: 14px; cursor: pointer; font-family: inherit;
+}
+button:focus-visible { outline: 3px solid #f4bd45; outline-offset: 3px; }
+.secondary { background: #fff; color: var(--purple); box-shadow: 0 4px 14px #34446b12; }
+.secondary:hover { background: #f0edff; }
+.fact-card {
+  display: flex; align-items: center; gap: 14px; background: #fff8df;
+  border: 1px solid #f5df9a; border-radius: 17px; padding: 14px 18px; margin: 10px 0 18px;
+}
+.fact-card h2 { margin: 0 0 4px; font-size: 19px; }
+.fact-card p { margin: 0; color: #665a38; line-height: 1.4; }
+.fact-icon { font-size: 30px; }
+.hidden { display: none; }
+footer { text-align: center; color: #8790a3; font-size: 11px; margin: 20px 0 5px; }
+@media (max-width: 620px) {
+  body { padding: 12px; }
+  .quiz-panel { align-items: flex-start; flex-direction: column; padding: 15px; }
+  .stats { width: 100%; }
+  .stat { flex: 1; }
+  #map { min-height: 390px; height: 58vh; }
+  .map-wrap { padding: 6px; }
+}
