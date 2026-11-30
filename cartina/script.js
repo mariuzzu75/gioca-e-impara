@@ -51,30 +51,46 @@ const progressEl = document.getElementById("progress");
 const factCard = document.getElementById("fact-card");
 
 function normalize(value) {
- function normalize(name) {
-  if (!name) return "";
-
-  let n = name
-    .toLowerCase()
+  return String(value || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-
-  // Uniforma i nomi bilingui presenti nel GeoJSON
-  n = n
-    .replace("valle d'aosta/vallee d'aoste", "valle d'aosta")
-    .replace("trentino-alto adige/sudtirol", "trentino-alto adige");
-
-  return n;
-}
+    .toLowerCase()
+    .replace(/[^a-z]/g, "");
 }
 
 function getRegionName(feature) {
   const p = feature.properties || {};
-  const preferred = ["reg_name", "REG_NAME", "name", "NAME_1", "NAME", "nome", "NOME", "region"];
-  for (const key of preferred) if (p[key]) return p[key];
-  const values = Object.values(p);
-  return values.find(v => typeof v === "string" && Object.keys(facts).some(n => normalize(n) === normalize(v))) || "";
+
+  const preferred = [
+    "reg_name",
+    "REG_NAME",
+    "name",
+    "NAME_1",
+    "NAME",
+    "nome",
+    "NOME",
+    "region"
+  ];
+
+  let name = "";
+
+  for (const key of preferred) {
+    if (p[key]) {
+      name = p[key];
+      break;
+    }
+  }
+
+  // Converte i nomi bilingui del GeoJSON
+  if (name === "Valle d'Aosta/Vallée d'Aoste") {
+    return "Valle d'Aosta";
+  }
+
+  if (name === "Trentino-Alto Adige/Südtirol") {
+    return "Trentino-Alto Adige";
+  }
+
+  return name;
 }
 
 function styleFeature(feature) {
@@ -122,29 +138,59 @@ function nextQuestion() {
 }
 
 function onRegionClick(name, layer) {
-  if (!current || found.has(name)) return;
-  if (normalize(name) === normalize(current)) {
+
+  console.log("REGIONE RICHIESTA:", current);
+  console.log("REGIONE CLICCATA:", name);
+
+  if (!current || found.has(name)) {
+    return;
+  }
+
+  if (name === current) {
+
     found.add(name);
+
     score += hintUsed ? 0 : 1;
+
     updateStats();
-    layer.setStyle({ fillColor: "#55c98a", color: "#16834a", weight: 3, fillOpacity: 1 });
-    messageEl.textContent = hintUsed ? `Ben fatto! Hai trovato ${name}.` : `🌟 Esatto! ${name} è la regione giusta!`;
+
+    layer.setStyle({
+      fillColor: "#55c98a",
+      color: "#16834a",
+      weight: 3,
+      fillOpacity: 1
+    });
+
+    messageEl.textContent = hintUsed
+      ? `Ben fatto! Hai trovato ${name}.`
+      : `🌟 Esatto! ${name} è la regione giusta!`;
+
     messageEl.className = "message good";
+
     showFact(name);
+
     setTimeout(() => {
-      if (geoLayer) geoLayer.eachLayer(l => {
-        if (normalize(getRegionName(l.feature)) === normalize(name)) l.setStyle({ fillColor: "#55c98a", color: "#16834a", weight: 2 });
-      });
       nextQuestion();
     }, 1700);
+
   } else {
-    messageEl.textContent = `Non è ${name}. Riprova: cerca ${current}!`;
+
+    messageEl.textContent =
+      `❌ Non è ${name}. Riprova: cerca ${current}!`;
+
     messageEl.className = "message bad";
-    layer.setStyle({ color: "#d94b4b", weight: 4 });
+
+    layer.setStyle({
+      color: "#d94b4b",
+      weight: 4
+    });
+
     setTimeout(() => {
-      if (geoLayer) geoLayer.eachLayer(l => {
-        if (normalize(getRegionName(l.feature)) === normalize(name) && !found.has(name)) l.setStyle(styleFeature(l.feature));
-      });
+
+      if (!found.has(name)) {
+        layer.setStyle(styleFeature(layer.feature));
+      }
+
     }, 650);
   }
 }
@@ -202,14 +248,29 @@ console.log("Regioni non riconosciute:", missing);
         const name = getRegionName(feature);
         layer.bindTooltip(name, { sticky: true, direction: "auto" });
         layer.on({
-          click: () => onRegionClick(name, layer),
-          mouseover: () => { if (!found.has(name)) layer.setStyle({ weight: 3, color: "#38445c", fillOpacity: 1 }); },
-          mouseout: () => { if (!found.has(name)) geoLayer.resetStyle(layer); }
-        });
+  click: () => onRegionClick(name, layer),
+
+  mouseover: () => {
+    if (!found.has(name)) {
+      layer.setStyle({
+        weight: 3,
+        color: "#38445c",
+        fillOpacity: 1
+      });
+    }
+  },
+
+  mouseout: () => {
+    if (!found.has(name)) {
+      layer.setStyle(styleFeature(feature));
+    }
+  }
+});
       }
     }).addTo(map);
 
     map.fitBounds(geoLayer.getBounds(), { padding: [18, 18] });
+	map.zoomIn(1);
     map.setMaxBounds(geoLayer.getBounds().pad(0.25));
     document.getElementById("restart").addEventListener("click", restartGame);
     document.getElementById("show-hint").addEventListener("click", showHint);
